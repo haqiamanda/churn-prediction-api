@@ -40,7 +40,7 @@ def home():
 @app.post("/predict")
 def predict(data : Customer):
     # --- TERIMA: ubah paket JSON jadi tabel 1 baris ---
-    df = pd.DataFrame([data.model_dump])
+    df = pd.DataFrame([data.model_dump()])
 
     # --- PROSES (rapiin biar sama kayak waktu training) ---
     df = pd.get_dummies(df, dtype=int)                 # teks -> angka 0/1
